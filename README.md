@@ -14,9 +14,16 @@ L'application démarre sur `http://localhost:5173`. En développement, les appel
 automatiquement redirigés vers le backend (`http://localhost:8080`) grâce au proxy configuré dans
 `vite.config.js` — démarrez donc aussi le backend en parallèle.
 
-## Construire pour la production
+## Tests, qualité et build de production
 
 ```bash
+# Vérifier le style de code avec oxlint
+npm run lint
+
+# Exécuter les tests unitaires et générer le rapport de couverture
+npx vitest run --coverage
+
+# Construire les fichiers statiques dans dist/
 npm run build
 ```
 
@@ -43,13 +50,16 @@ donc codée en dur dans le frontend.
 | `/incidents/nouveau` | Signaler un incident | Formulaire de création |
 | `/incidents/:id` | Détail d'un incident | Détails + changement de statut |
 
-## Personnalisation attendue
-
-Ce code de base est volontairement simple et **sans bogue injecté** : votre équipe doit se l'approprier
-en retravaillant la mise en page, les composants, la navigation et l'identité visuelle (logo, nom,
-palette) — voir `ENONCE_PROJET.md` pour les exigences précises.
-
 ## État du build
 
-<!-- Remplacez OWNER/REPO par l'organisation et le dépôt réels de votre équipe -->
-![Frontend CI](https://github.com/OWNER/REPO/actions/workflows/frontend-ci.yml/badge.svg)
+![Frontend CI](https://github.com/Nashaky-organization/incidents-labo-frontend/actions/workflows/ci.yml/badge.svg)
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=Nashaky-organization_incidents-labo-frontend&metric=alert_status&token=c4beb99a57e43d27b2521f287f11f04f8d2403b7)](https://sonarcloud.io/summary/new_code?id=Nashaky-organization_incidents-labo-frontend)
+
+## Déploiement Docker (GHCR)
+
+L'image multi-architecture (`linux/amd64` et `linux/arm64`) publiée automatiquement sur chaque tag `v*.*.*` est disponible sur GitHub Container Registry :
+
+```bash
+docker pull ghcr.io/nashaky-organization/incidents-labo-frontend:latest
+docker run -d -p 8080:80 ghcr.io/nashaky-organization/incidents-labo-frontend:latest
+```
