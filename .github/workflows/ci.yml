@@ -62,6 +62,7 @@ jobs:
     needs: build-and-test
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: write
       packages: write
       security-events: write
@@ -102,7 +103,7 @@ jobs:
 
       - name: Upload Trivy scan results to GitHub Security tab
         uses: github/codeql-action/upload-sarif@v4
-        if: always()
+        if: always() && hashFiles('trivy-results.sarif') != ''
         with:
           sarif_file: 'trivy-results.sarif'
 
