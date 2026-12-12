@@ -66,8 +66,9 @@ export default function ListeIncidents() {
 
       <ul className="liste-cartes">
         {incidentsFiltres.map((incident) => (
-          <li key={incident.id} className="carte">
+          <li key={incident.id} className={`carte ${incident.priorite === 'HAUTE' ? 'carte--danger' : ''}`}>
             <Link to={`/incidents/${incident.id}`}>
+              <div className="carte__meta">INCIDENT // #{incident.id}</div>
               <h2>{incident.description}</h2>
               <p>
                 <span className={`badge badge--priorite-${incident.priorite?.toLowerCase()}`}>

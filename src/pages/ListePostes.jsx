@@ -30,8 +30,8 @@ export default function ListePostes() {
       {postes.length === 0 && <p className="etat-info">Aucun poste enregistré pour ce local.</p>}
       <ul className="liste-cartes">
         {postes.map((poste) => (
-          <li key={poste.id} className="carte">
-            <h2>Poste {poste.numero}</h2>
+          <li key={poste.id} className={`carte ${poste.etat === 'HORS_SERVICE' ? 'carte--danger' : ''}`}>
+            <h2>Poste {poste.id}</h2>
             <p className={`badge badge--${poste.etat === 'HORS_SERVICE' ? 'danger' : 'succes'}`}>
               {poste.etat}
             </p>

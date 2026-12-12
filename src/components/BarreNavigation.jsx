@@ -6,6 +6,7 @@ export default function BarreNavigation() {
       <div className="barre-navigation__marque">
         <span className="barre-navigation__logo" aria-hidden="true">🖥️</span>
         <span>Suivi des incidents — Labos informatiques</span>
+        <span className="barre-navigation__badge-sys">SYS::ONLINE</span>
       </div>
       <nav>
         <NavLink to="/" end>

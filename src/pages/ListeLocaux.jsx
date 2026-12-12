@@ -25,8 +25,8 @@ export default function ListeLocaux() {
         {locaux.map((local) => (
           <li key={local.id} className="carte">
             <Link to={`/locaux/${local.id}/postes`}>
+              <div className="carte__meta">SECTEUR // {local.batiment}</div>
               <h2>{local.nom}</h2>
-              <p>{local.batiment}</p>
             </Link>
           </li>
         ))}
