@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import Chargement, { MessageErreur } from '../components/EtatsAffichage';
+import GrilleKpi from '../components/GrilleKpi';
 
 export default function ListeIncidents() {
   const [incidents, setIncidents] = useState(null);
@@ -10,10 +11,9 @@ export default function ListeIncidents() {
   const [filtrePriorite, setFiltrePriorite] = useState('TOUTES');
 
   useEffect(() => {
-    api
-      .listerIncidents()
-      .then(setIncidents)
-      .catch((e) => setErreur(e.message));
+    api.listerIncidents()
+       .then(setIncidents)
+       .catch((e) => setErreur(e.message));
   }, []);
 
   const incidentsFiltres = useMemo(() => {
@@ -24,6 +24,16 @@ export default function ListeIncidents() {
       return okStatut && okPriorite;
     });
   }, [incidents, filtreStatut, filtrePriorite]);
+
+  const stats = useMemo(() => {
+    if (!incidents) return { total: 0, critiques: 0, actifs: 0, resolus: 0 };
+    return {
+      total: incidents.length,
+      critiques: incidents.filter((i) => i.priorite === 'HAUTE' && i.statut !== 'FERME').length,
+      actifs: incidents.filter((i) => ['OUVERT', 'ASSIGNE', 'EN_COURS'].includes(i.statut)).length,
+      resolus: incidents.filter((i) => ['RESOLU', 'FERME'].includes(i.statut)).length,
+    };
+  }, [incidents]);
 
   if (erreur) return <MessageErreur message={erreur} />;
   if (!incidents) return <Chargement />;
@@ -36,6 +46,15 @@ export default function ListeIncidents() {
           + Signaler un incident
         </Link>
       </div>
+
+      <GrilleKpi
+        items={[
+          { label: 'TOTAL TICKETS', valeur: stats.total },
+          { label: 'CRITIQUES (HAUTE)', valeur: stats.critiques, variante: 'danger' },
+          { label: 'EN TRAITEMENT', valeur: stats.actifs, variante: 'avertissement' },
+          { label: 'RÉSOLUS / FERMÉS', valeur: stats.resolus, variante: 'succes' },
+        ]}
+      />
 
       <div className="barre-filtres">
         <label>
