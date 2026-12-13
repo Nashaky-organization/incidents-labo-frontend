@@ -12,8 +12,7 @@ export default function DetailIncident() {
   const [erreur, setErreur] = useState(null);
 
   const charger = useCallback(() => {
-    api
-      .trouverIncident(id)
+    api.trouverIncident(id)
       .then((incidentCharge) => {
         setIncident(incidentCharge);
         return api.trouverPoste(incidentCharge.posteId);
@@ -43,34 +42,46 @@ export default function DetailIncident() {
       <Link to="/incidents" className="lien-retour">
         ← Retour aux incidents
       </Link>
-      <h1>Incident #{incident.id}</h1>
-      <p className="description-incident">{incident.description}</p>
 
-      <dl className="fiche-details">
-        <dt>Priorité</dt>
-        <dd>{incident.priorite}</dd>
-        <dt>Statut</dt>
-        <dd>{incident.statut}</dd>
-        <dt>Poste</dt>
-        <dd>{poste ? `Poste ${poste.numero} (${poste.etat})` : '—'}</dd>
-        <dt>Signalé le</dt>
-        <dd>{new Date(incident.dateSignalement).toLocaleString('fr-CA')}</dd>
-        <dt>Technicien assigné</dt>
-        <dd>{incident.technicienAssigne || 'Aucun'}</dd>
-      </dl>
+      <div className="grille-detail">
+        <div className="panneau-principal">
+          <div className="carte__meta">CONSOLE DE DIAGNOSTIC // TICKET #{incident.id}</div>
+          <h1>Incident #{incident.id}</h1>
+          <p className="description-incident">{incident.description}</p>
 
-      <div className="actions-statut">
-        <p>Changer le statut :</p>
-        {STATUTS.map((statut) => (
-          <button
-            key={statut}
-            className="bouton"
-            disabled={statut === incident.statut}
-            onClick={() => changerStatut(statut)}
-          >
-            {statut}
-          </button>
-        ))}
+          <div className="actions-statut">
+            <p>Changer le statut :</p>
+            <div className="actions-statut__boutons">
+              {STATUTS.map((statut) => (
+                <button key={statut} className="bouton" disabled={statut === incident.statut} onClick={() => changerStatut(statut)}>
+                  {statut}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <aside className="panneau-lateral">
+          <div className="carte__meta">TÉLÉMÉTRIE // MÉTADONNÉES</div>
+          <dl className="fiche-details">
+            <dt>Priorité</dt>
+            <dd>
+              <span className={`badge badge--priorite-${incident.priorite?.toLowerCase()}`}>
+                {incident.priorite}
+              </span>
+            </dd>
+            <dt>Statut</dt>
+            <dd>
+              <span className="badge">{incident.statut}</span>
+            </dd>
+            <dt>Poste</dt>
+            <dd>{poste ? `Poste ${poste.numero} (${poste.etat})` : '—'}</dd>
+            <dt>Signalé le</dt>
+            <dd>{new Date(incident.dateSignalement).toLocaleString('fr-CA')}</dd>
+            <dt>Technicien assigné</dt>
+            <dd>{incident.technicienAssigne || 'Aucun'}</dd>
+          </dl>
+        </aside>
       </div>
     </section>
   );
