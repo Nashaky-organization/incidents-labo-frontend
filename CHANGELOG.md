@@ -5,6 +5,14 @@ Ce projet suit le [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+- **Statistiques par local dans la vue des postes (`ListePostes`) :**
+  - Ajout de la méthode `obtenirStatLocal(id)` dans le client API (`GET /api/locaux/{id}/stat`).
+  - Affichage du **temps moyen de résolution** (`MOY. RÉSOLUTION`, en minutes ou `N/A`) et du **poste le plus signalé** (`POSTE + SIGNALÉ`, numéro du poste ou `AUCUN`) dans la grille de KPI d'un local.
+  - Alimentation du compteur `TICKETS ACTIFS` directement depuis les statistiques agrégées du local.
+- **Tests unitaires :**
+  - Ajout des tests Vitest pour `api.obtenirStatLocal` dans `client.test.js`.
+  - Ajout des tests d'affichage des statistiques (valeurs calculées et cas `N/A` / `AUCUN`) dans `ListePostes.test.jsx`.
+  
 ## [1.1.0] - 2026-12-12
 
 ### Ajouté
