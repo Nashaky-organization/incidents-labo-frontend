@@ -35,25 +35,24 @@ export default function CreerIncident() {
   }, [locaux, batiment]);
 
   useEffect(() => {
-    if (!localId) {
-      setPostes([]);
-      return;
-    }
-    api
-      .listerPostes(localId)
+    if (!localId) return;
+
+    api.listerPostes(localId)
       .then(setPostes)
-      .catch((e) => setErreur(e.message));
+      .catch((err) => setErreur(err.message));
   }, [localId]);
 
   function changerBatiment(nouveauBatiment) {
     setBatiment(nouveauBatiment);
     setLocalId('');
     setPosteId('');
+    setPostes([]);
   }
 
   function changerLocal(nouveauLocalId) {
     setLocalId(nouveauLocalId);
     setPosteId('');
+    if(!nouveauLocalId) setPostes([]);
   }
 
   async function soumettre(evenement) {
