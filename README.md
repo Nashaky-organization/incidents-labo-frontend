@@ -21,7 +21,7 @@ L'application démarre sur `http://localhost:5173`. En développement, les appel
 npm run lint
 
 # Exécuter les tests unitaires et générer le rapport de couverture
-npx vitest run --coverage
+npm run test:coverage
 
 # Construire les fichiers statiques dans dist/
 npm run build
@@ -38,6 +38,7 @@ Les fichiers statiques sont générés dans `dist/`. En production (Kubernetes),
 | `src/pages` | Les 5 vues de l'application (`ListeLocaux`, `ListePostes`, `ListeIncidents`, `CreerIncident`, `DetailIncident`) |
 | `src/components` | Composants réutilisables (`BarreNavigation`, `Footer`, `GrilleKpi`, `EtatsAffichage`) |
 | `src/index.css` | Thème Cyberpunk / Dark Neon, variables CSS et grilles responsives |
+| `src/__tests__` | Suites de tests unitaires Vitest (`client`, composants HUD et les 5 pages) |
 
 ## Pages
 
