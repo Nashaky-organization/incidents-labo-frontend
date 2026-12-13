@@ -5,6 +5,8 @@ Ce projet suit le [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.1.0] - 2026-12-12
+
 ### Ajouté
 - **Thème visuel Cyberpunk / Dark Neon :** refonte graphique complète avec polices `Orbitron` et `JetBrains Mono`, grille de fond animée, cartes biseautées (`clip-path`) et indicateurs lumineux.
 - **Composant réutilisable `<GrilleKpi />` :** bandeau de télémétrie à 4 indicateurs déployé sur les vues *Locaux*, *Postes* et *Incidents*.
