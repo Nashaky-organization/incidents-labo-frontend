@@ -26,7 +26,7 @@ export default function CreerIncident() {
 
   const batiments = useMemo(() => {
     const uniques = new Set(locaux.map((e) => e.batiment).filter(Boolean));
-    return Array.from(uniques).sort();
+    return Array.from(uniques).sort((a, b) => a.localeCompare(b, 'fr', {numeric: true}));
   }, [locaux]);
 
   const locauxFiltres = useMemo(() => {

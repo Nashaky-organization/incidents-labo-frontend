@@ -31,7 +31,7 @@ export default function ListeLocaux() {
 
   const batiments = useMemo(() => {
     if (!locaux) return [];
-    return Array.from(new Set(locaux.map((l) => l.batiment).filter(Boolean))).sort();
+    return Array.from(new Set(locaux.map((l) => l.batiment).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'fr', {numeric:true}));
   }, [locaux]);
 
   const locauxParBatiment = useMemo(() => {
