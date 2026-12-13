@@ -11,31 +11,37 @@ export default function ListePostes() {
   const [incidents, setIncidents] = useState([]);
   const [filtreEtat, setFiltreEtat] = useState('TOUS');
   const [erreur, setErreur] = useState(null);
+  const [statAPI, setStatAPI] = useState(null);
 
   useEffect(() => {
     Promise.all([
       api.trouverLocal(localId),
       api.listerPostes(localId),
       api.listerIncidents(),
-    ]).then(([localCharge, postesCharges, incidentsCharges]) => {
+      api.obtenirStatLocal(localId)
+    ]).then(([localCharge, postesCharges, incidentsCharges, stat]) => {
         setLocal(localCharge);
         setPostes(postesCharges);
         setIncidents(incidentsCharges);
+        setStatAPI(stat);
       }).catch((e) => setErreur(e.message));
   }, [localId]);
-
+  
   const stats = useMemo(() => {
-    if (!postes) return { total: 0, fonctionnels: 0, horsService: 0, incidentsActifs: 0 };
-    const idsPostes = new Set(postes.map((p) => p.id));
-    const incidentsDuLocal = incidents.filter((i) => idsPostes.has(i.posteId) && !['RESOLU', 'FERME'].includes(i.statut));
+    if (!postes) return { total: 0, fonctionnels: 0, horsService: 0, incidentsActifs: 0, tempsMoyen: 'N/A', postPlusSignaler: 'AUCUN' };
+    const incidentOuvert = statAPI.nbIncidentOuvert ?? 0;
     const horsService = postes.filter((p) => p.etat === 'HORS_SERVICE').length;
+    const postePlusSignale = postes.find((p) => p.id === statAPI?.postePlusSignalerId);
     return {
       total: postes.length,
       fonctionnels: postes.length - horsService,
       horsService,
-      incidentsActifs: incidentsDuLocal.length,
+      incidentsActifs: incidentOuvert,
+      tempsMoyen: statAPI?.tempsMoyenResolution != null? `${statAPI.tempsMoyenResolution} min`: 'N/A',
+      postPlusSignale: postePlusSignale? postePlusSignale.numero: 'AUCUN',
+      aUnPostePlusSignale: Boolean(postePlusSignale)
     };
-  }, [postes, incidents]);
+  }, [postes, incidents, statAPI]);
 
   const postesFiltres = useMemo(() => {
     if (!postes) return [];
@@ -74,6 +80,8 @@ export default function ListePostes() {
           { label: 'FONCTIONNELS', valeur: stats.fonctionnels, variante: 'succes' },
           { label: 'HORS SERVICE', valeur: stats.horsService, variante: 'danger' },
           { label: 'TICKETS ACTIFS', valeur: stats.incidentsActifs, variante: 'avertissement' },
+          { label: 'MOY. RÉSOLUTION', valeur: stats.tempsMoyen},
+          { label: 'POSTE + SIGNALÉ', valeur: stats.postPlusSignale, variante: stats.aUnPostePlusSignale? 'danger': undefined}
         ]}
       />
 
