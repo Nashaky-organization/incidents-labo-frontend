@@ -5,6 +5,8 @@ Ce projet suit le [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.2.0] - 2026-12-13
+
 - **Statistiques par local dans la vue des postes (`ListePostes`) :**
   - Ajout de la méthode `obtenirStatLocal(id)` dans le client API (`GET /api/locaux/{id}/stat`).
   - Affichage du **temps moyen de résolution** (`MOY. RÉSOLUTION`, en minutes ou `N/A`) et du **poste le plus signalé** (`POSTE + SIGNALÉ`, numéro du poste ou `AUCUN`) dans la grille de KPI d'un local.
