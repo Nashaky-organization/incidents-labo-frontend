@@ -67,6 +67,25 @@ describe('Client API (src/api/client.js)', () => {
             expect(fetchMock).toHaveBeenCalledWith('/api/locaux/3', {headers: {'Content-Type': 'application/json'}});
             expect(res).toEqual(local);
         })
+
+        it('obtenirStatLocal (GET /api/locaux/:id/stat)', async () => {
+            const mockStats = {
+                localId: 1,
+                nombreIncidentsOuverts: 2,
+                tempsMoyenResolutionMinutes: 30,
+                postePlusSignaleId: 10,
+            };
+
+            globalThis.fetch = vi.fn().mockResolvedValue({ ok: true, status: 200, json: () => Promise.resolve(mockStats)});
+
+            const resultat = await api.obtenirStatLocal(1);
+
+            expect(globalThis.fetch).toHaveBeenCalledWith(
+                expect.stringContaining('/locaux/1/stat'),
+                expect.objectContaining({headers: expect.objectContaining({ 'Content-Type': 'application/json' })})
+            );
+            expect(resultat).toEqual(mockStats);
+        });
     })
 
     describe('Endpoints Postes', () => {
